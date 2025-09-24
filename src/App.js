@@ -1,24 +1,19 @@
-import logo from './logo.svg';
-import './App.css';
+import { PDFViewer, Image } from '@react-pdf/renderer';
+import { Font } from '@react-pdf/renderer';
+import ReportDocument from './components/ReportDocument';
+import NotoSansJP from './fonts/NotoSansJP.ttf';  // Adjust path as needed
+
+// Register Font
+Font.register({
+  family: 'NotoSansJP',
+  src: NotoSansJP,
+});
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <PDFViewer style={{ width: '100%', height: '100vh' }}>
+      <ReportDocument />
+    </PDFViewer>
   );
 }
 
